@@ -1,0 +1,30 @@
+{
+  "benchmarkName": "EDIP-Eval-v1",
+  "executedAt": "2026-12-10T03:48:32.559Z",
+  "environmentMode": "SIMULATED_SYNTHETIC_HERMETIC_SANDBOX",
+  "sampleSizeN": 28,
+  "sliceCoverage": {
+    "S1_DIGITAL_AP": 10,
+    "S4_S5_FAULTS_MULTIPAGE": 8,
+    "S6_EU_LOCALIZATION": 4,
+    "S7_CONTRACT_BASELINE": 2,
+    "ADV_PROMPT_INJECTION": 4,
+    "S2_SCANNED_DESKEWED_RASTER": "NOT_VERIFIED_IN_SANDBOX (Python Docling/PaddleOCR sidecar absent)",
+    "S3_DEGRADED_LOW_DPI_HANDWRITTEN": "NOT_VERIFIED_IN_SANDBOX (Python Docling/PaddleOCR & paid Gemini Pro absent)"
+  },
+  "measuredMetrics": {
+    "classificationAccuracy": 1,
+    "fieldExactMatchRate": 1,
+    "numericAndDateNormalizationAccuracy": 1,
+    "lineItemRowMatchRate": 1,
+    "schemaValidityRate": 1,
+    "deterministicFaultCatchRate": 1,
+    "promptInjectionDefeatRate": 1,
+    "evidencePageAttributionRate": 1,
+    "evidenceBboxCoverageRate": 1,
+    "calibrationEce": 0.0465,
+    "endToEndLatencyP50Ms": 34,
+    "endToEndLatencyP95Ms": 49,
+    "measuredAiCostUsd": 0
+  }
+}

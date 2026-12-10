@@ -1,0 +1,6 @@
+{
+  "name": "Enterprise Document Intelligence Platform",
+  "description": "Multi-tenant Intelligent Document Processing platform for layout-aware OCR, schema-validated extraction, deterministic financial validation, and auditable human review.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
