@@ -165,6 +165,11 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'edip_app') THEN
     CREATE ROLE edip_app NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE;
   END IF;
+  BEGIN
+    EXECUTE format('GRANT edip_app TO %I', current_user);
+  EXCEPTION WHEN OTHERS THEN
+    NULL;
+  END;
 END
 $$;
 

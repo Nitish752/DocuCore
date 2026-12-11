@@ -1,6 +1,6 @@
 {
   "benchmarkName": "EDIP-Eval-v1",
-  "executedAt": "2026-12-10T03:48:32.559Z",
+  "executedAt": "2026-12-10T07:02:29.818Z",
   "environmentMode": "SIMULATED_SYNTHETIC_HERMETIC_SANDBOX",
   "sampleSizeN": 28,
   "sliceCoverage": {
@@ -23,8 +23,8 @@
     "evidencePageAttributionRate": 1,
     "evidenceBboxCoverageRate": 1,
     "calibrationEce": 0.0465,
-    "endToEndLatencyP50Ms": 34,
-    "endToEndLatencyP95Ms": 49,
+    "endToEndLatencyP50Ms": 82,
+    "endToEndLatencyP95Ms": 152,
     "measuredAiCostUsd": 0
   }
 }

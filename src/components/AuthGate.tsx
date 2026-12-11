@@ -41,9 +41,9 @@ export function AuthGate({
     <div className="min-h-screen bg-slate-50 flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md border border-slate-200 rounded-md bg-white p-6 space-y-6">
         <div>
-          <p className="text-xs font-mono text-slate-500">Enterprise Document Intelligence Platform</p>
+          <p className="text-xs font-mono text-slate-500">DocuCore · Enterprise Document Intelligence Platform</p>
           <h1 className="mt-1 text-xl font-semibold text-slate-900">
-            {mode === 'register' ? 'Create Organization Workspace' : 'Sign in to EDIP'}
+            {mode === 'register' ? 'Create Organization Workspace' : 'Sign in to DocuCore'}
           </h1>
           <p className="mt-1 text-sm text-slate-600">
             {mode === 'register'

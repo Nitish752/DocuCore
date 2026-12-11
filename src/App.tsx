@@ -78,7 +78,7 @@ export default function App() {
       >
         <div className="h-14 px-5 border-b border-slate-200 flex items-center">
           <span className="text-sm font-bold tracking-tight text-slate-900 whitespace-nowrap">
-            EDIP Platform
+            DocuCore
           </span>
         </div>
 
@@ -145,7 +145,7 @@ export default function App() {
           >
             <div className="h-14 px-4 border-b border-slate-200 flex items-center justify-between">
               <span className="text-sm font-bold text-slate-900 whitespace-nowrap">
-                EDIP Platform
+                DocuCore
               </span>
               <button
                 type="button"
@@ -207,7 +207,7 @@ export default function App() {
               <Menu className="h-4 w-4" aria-hidden="true" />
             </button>
             <nav aria-label="Breadcrumb" className="text-sm text-slate-500 truncate whitespace-nowrap">
-              <span className="font-medium text-slate-700">EDIP</span>
+              <span className="font-medium text-slate-700">DocuCore</span>
               <span className="mx-2 text-slate-300" aria-hidden="true">/</span>
               <span className="hidden sm:inline">{activeWorkspace.group}</span>
               <span className="hidden sm:inline mx-2 text-slate-300" aria-hidden="true">/</span>

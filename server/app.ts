@@ -7,6 +7,7 @@ import { createDocumentsAndPipelineRouter } from './api/v1/documents-and-pipelin
 import { createReviewSchemasAndOpsRouter } from './api/v1/review-schemas-and-ops.ts';
 import type { DatabaseContext } from './db/client.ts';
 import { createErrorHandler, NotFoundError } from './lib/errors.ts';
+import { createRateLimiter } from './lib/rate-limit.ts';
 import type { Logger } from './lib/logger.ts';
 import { HybridOcrService } from './ocr/sidecar-adapter.ts';
 import type { OcrProvider } from './ocr/types.ts';
@@ -39,6 +40,10 @@ export function createApp(deps: AppDependencies): Express {
     req.headers['x-request-id'] = requestId;
     res.setHeader('X-Request-Id', requestId);
     res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'DENY');
+    if (process.env.NODE_ENV === 'production') {
+      res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    }
     res.setHeader('Referrer-Policy', 'no-referrer');
 
     const origin = req.headers.origin;
@@ -94,7 +99,7 @@ export function createApp(deps: AppDependencies): Express {
       const healthy = dbConnected && rlsSupported && migrationApplied && storageReady && queueReady;
       const body: SystemHealthResponse = {
         status: healthy ? 'healthy' : 'degraded',
-        service: 'Enterprise Document Intelligence Platform',
+        service: 'DocuCore — Enterprise Document Intelligence Platform',
         phase: 'Phases 1-9 Core Platform',
         timestamp: new Date().toISOString(),
         database: {
@@ -129,6 +134,13 @@ export function createApp(deps: AppDependencies): Express {
 
   const ocr = deps.ocr ?? new HybridOcrService();
   const webhooks = new WebhookDispatcher(deps.db, deps.logger);
+
+  const authLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, maxRequests: 60, keyPrefix: 'auth' });
+  const uploadLimiter = createRateLimiter({ windowMs: 60 * 1000, maxRequests: 120, keyPrefix: 'upload' });
+
+  app.use('/api/v1/auth/login', authLimiter);
+  app.use('/api/v1/auth/register', authLimiter);
+  app.use('/api/v1/documents', uploadLimiter);
 
   app.use('/api/v1', createAuthAndOrgRouter(deps.db));
   app.use(
